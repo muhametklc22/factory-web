@@ -1,0 +1,241 @@
+{
+  "settings": {
+    "siteName": "FabrikaCorp",
+    "slogan": "Endüstriyel Mükemmellik Merkezi",
+    "logoLight": "/logo-light.png",
+    "logoDark": "/logo-dark.png",
+    "favicon": "/favicon.ico",
+    "language": "tr",
+    "maintenanceMode": false,
+    "copyrightText": "© 2024 FabrikaCorp. Tüm hakları saklıdır.",
+    "seo": {
+      "metaTitle": "FabrikaCorp - Endüstriyel Çözümler ve Üretim",
+      "metaDescription": "Yüksek teknoloji CNC, Robotik ve Otomasyon çözümleri ile endüstriyel üretimde lider marka.",
+      "metaKeywords": "cnc, üretim, fabrika, otomasyon, robotik, sanayi",
+      "analyticsId": "G-XXXXXXXXXX"
+    },
+    "contact": {
+      "address": "Organize Sanayi Bölgesi, 4. Cadde No: 12 Başakşehir / İstanbul",
+      "phone": "+90 (212) 555 00 00",
+      "email": "info@fabrikacorp.com",
+      "salesEmail": "satis@fabrikacorp.com",
+      "mapUrl": "https://maps.google.com/..."
+    },
+    "social": {
+      "facebook": "https://facebook.com",
+      "twitter": "https://twitter.com",
+      "linkedin": "https://linkedin.com",
+      "instagram": "https://instagram.com"
+    }
+  },
+  "menu": [
+    {
+      "id": "1",
+      "title": "Ana Sayfa",
+      "link": "/",
+      "order": 1,
+      "isActive": true
+    },
+    {
+      "id": "2",
+      "title": "Kurumsal",
+      "link": "/about",
+      "order": 2,
+      "isActive": true
+    },
+    {
+      "id": "3",
+      "title": "Üretim",
+      "link": "/production",
+      "order": 3,
+      "isActive": true
+    },
+    {
+      "id": "4",
+      "title": "İletişim",
+      "link": "/contact",
+      "order": 4,
+      "isActive": true
+    }
+  ],
+  "hero": [
+    {
+      "id": "1",
+      "title": "Geleceğin Üretim Teknolojileri",
+      "subtitle": "Endüstri 4.0 Standartlarında Çözümler",
+      "description": "Yüksek kapasiteli üretim hatlarımız ve uzman kadromuzla işinizi büyütüyoruz.",
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80",
+      "buttonText": "Hizmetlerimiz",
+      "buttonLink": "/production",
+      "isActive": true,
+      "order": 1
+    }
+  ],
+  "stats": [
+    {
+      "id": "1",
+      "icon": "Award",
+      "number": "40+",
+      "label": "Yıllık Tecrübe",
+      "isActive": true,
+      "order": 1
+    },
+    {
+      "id": "2",
+      "icon": "Users",
+      "number": "500+",
+      "label": "Uzman Personel",
+      "isActive": true,
+      "order": 2
+    },
+    {
+      "id": "3",
+      "icon": "Globe",
+      "number": "25",
+      "label": "Ülkeye İhracat",
+      "isActive": true,
+      "order": 3
+    },
+    {
+      "id": "4",
+      "icon": "Zap",
+      "number": "24/7",
+      "label": "Kesintisiz Üretim",
+      "isActive": true,
+      "order": 4
+    }
+  ],
+  "aboutSection": {
+    "title": "Endüstride Güvenin Adresi",
+    "badge": "Hakkımızda",
+    "description": "1980 yılından bu yana, yüksek kalite standartlarımız ve yenilikçi üretim teknolojilerimizle sektöre yön veriyoruz. Müşteri memnuniyetini en üst düzeyde tutarak, global pazarda rekabetçi çözümler üretiyoruz.",
+    "buttonText": "Daha Fazla Bilgi",
+    "buttonLink": "/about",
+    "image": "https://images.unsplash.com/photo-1565514020125-862273670988?auto=format&fit=crop&q=80",
+    "featuredCard": {
+      "title": "Global Standartlar",
+      "subtitle": "Endüstri 4.0",
+      "isActive": true
+    }
+  },
+  "process": [
+    {
+      "id": "1",
+      "title": "Planlama",
+      "description": "Müşteri ihtiyaçlarına uygun teknik analiz ve projelendirme.",
+      "icon": "Settings",
+      "isActive": true,
+      "order": 1
+    },
+    {
+      "id": "2",
+      "title": "Üretim",
+      "description": "Son teknoloji CNC ve robotik hatlarda hassas üretim.",
+      "icon": "Award",
+      "isActive": true,
+      "order": 2
+    },
+    {
+      "id": "3",
+      "title": "Kalite Kontrol",
+      "description": "Uluslararası standartlarda %100 test ve doğrulama.",
+      "icon": "CheckCircle",
+      "isActive": true,
+      "order": 3
+    },
+    {
+      "id": "4",
+      "title": "Lojistik",
+      "description": "Güvenli paketleme ve tam zamanında teslimat.",
+      "icon": "Truck",
+      "isActive": true,
+      "order": 4
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "1",
+      "name": "Ahmet Yılmaz",
+      "role": "CEO, Yılmaz Makine",
+      "company": "Yılmaz Makine",
+      "text": "FabrikaCorp ile çalışmak üretim kapasitemizi ikiye katladı. Profesyonellikleri etkileyici.",
+      "isActive": true
+    },
+    {
+      "id": "2",
+      "name": "Ayşe Demir",
+      "role": "Satın Alma Müdürü",
+      "company": "TeknoAŞ",
+      "text": "Kalite ve zamanında teslimat konusunda asla taviz vermiyorlar. Güvenilir bir iş ortağı.",
+      "isActive": true
+    },
+    {
+      "id": "3",
+      "name": "Mehmet Öz",
+      "role": "Üretim Direktörü",
+      "company": "Metal Sanayi",
+      "text": "Özel üretim çözümleri sayesinde maliyetlerimizi %20 düşürdük.",
+      "isActive": true
+    }
+  ],
+  "cta": {
+    "title": "Projeniz İçin Hazır Mısınız?aa",
+    "description": "Uzman ekibimizle iletişime geçin, ihtiyaçlarınıza en uygun çözümleri birlikte geliştirelim.",
+    "buttonText": "Hemen Teklif Alın",
+    "buttonLink": "/contact",
+    "isActive": true
+  },
+  "products": [
+    {
+      "id": "1",
+      "name": "CNC İşleme Merkezi",
+      "category": "Otomasyon",
+      "desc": "Yüksek hassasiyetli parça üretimi."
+    },
+    {
+      "id": "2",
+      "name": "Robotik Kol Sistemleri",
+      "category": "Robotik",
+      "desc": "Montaj hattı için esnek çözümler."
+    },
+    {
+      "id": "3",
+      "name": "Hidrolik Presler",
+      "category": "Makine",
+      "desc": "Ağır sanayi için güçlendirilmiş yapı."
+    },
+    {
+      "id": "4",
+      "name": "Konveyör Bantlar",
+      "category": "Lojistik",
+      "desc": "Modüler ve dayanıklı taşıma sistemleri."
+    },
+    {
+      "id": "5",
+      "name": "Endüstriyel Sensörler",
+      "category": "Elektronik",
+      "desc": "IoT uyumlu akıllı sensör ağları."
+    },
+    {
+      "id": "6",
+      "name": "Lazer Kesim Ünitesi",
+      "category": "Kesim",
+      "desc": "Hızlı ve pürüzsüz metal kesimi."
+    }
+  ],
+  "messages": [],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "role": "super_admin",
+      "email": "admin@fabrikacorp.com"
+    },
+    {
+      "id": "2",
+      "username": "editor",
+      "role": "editor",
+      "email": "editor@fabrikacorp.com"
+    }
+  ]
+}
