@@ -28,36 +28,38 @@ const Navbar = () => {
     if (loading) return null; // Or a simple loader
 
     return (
-        <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-md shadow-lg py-4' : 'bg-transparent py-6'}`}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav className={`fixed w-full z-50 transition-all duration-500 font-outfit ${scrolled ? 'bg-white/95 backdrop-blur-2xl shadow-2xl py-4 border-b border-gray-100' : 'bg-transparent py-8'}`}>
+            {/* Subtle Gradient Overlay for non-scrolled state to help visibility */}
+            {!scrolled && <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent h-32 -z-10" />}
+
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
                 <div className="flex justify-between items-center">
-                    <Link to="/" className="flex items-center space-x-2 group">
-                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${scrolled ? 'bg-primary text-white' : 'bg-white text-primary'}`}>
-                            {/* Simple dynamic logo logic could go here, using first letter */}
-                            <span className="font-bold text-xl">{settings?.siteName?.charAt(0) || 'F'}</span>
+                    <Link to="/" className="flex items-center space-x-3 group">
+                        <div className={`w-12 h-12 flex items-center justify-center border-2 transition-all duration-500 ${scrolled ? 'border-primary bg-primary text-accent' : 'border-accent bg-transparent text-white'}`}>
+                            <span className="font-extrabold text-2xl italic tracking-tighter">M</span>
                         </div>
-                        <span className={`font-bold text-2xl tracking-tighter ${scrolled ? 'text-primary' : 'text-white'}`}>
-                            {settings?.siteName || 'FabrikaCorp'}
-                        </span>
+                        <div className="flex flex-col">
+                            <span className={`font-black text-xl tracking-[0.2em] uppercase leading-none drop-shadow-md transition-colors ${scrolled ? 'text-primary' : 'text-white'}`}>
+                                {settings?.siteName || 'MODERNA'}
+                            </span>
+                            <span className={`text-[8px] tracking-[0.4em] uppercase font-light mt-1 transition-colors ${scrolled ? 'text-gray-400' : 'text-accent'}`}>
+                                ARCHITECTURE & DESIGN
+                            </span>
+                        </div>
                     </Link>
 
                     {/* Desktop Menu */}
-                    <div className="hidden md:flex space-x-8">
+                    <div className="hidden md:flex items-center space-x-12">
                         {menu.filter(item => item.isActive).map((item) => (
                             <Link
                                 key={item.id}
                                 to={item.link}
-                                className={`text-sm font-bold uppercase tracking-wider transition-colors relative hover:text-accent
-                                    ${location.pathname === item.link ? 'text-accent' : (scrolled ? 'text-gray-700' : 'text-gray-200')}
+                                className={`text-[12px] font-black uppercase tracking-[0.2em] transition-all relative group/link drop-shadow-lg
+                                    ${location.pathname === item.link ? 'text-accent' : (scrolled ? 'text-primary' : 'text-white hover:text-accent')}
                                 `}
                             >
                                 {item.title}
-                                {location.pathname === item.link && (
-                                    <motion.div
-                                        layoutId="underline"
-                                        className="absolute -bottom-1 left-0 w-full h-0.5 bg-accent"
-                                    />
-                                )}
+                                <span className={`absolute -bottom-1 left-0 h-[2px] bg-accent transition-all duration-300 ${location.pathname === item.link ? 'w-full' : 'w-0 group-hover/link:w-full'}`}></span>
                             </Link>
                         ))}
                     </div>

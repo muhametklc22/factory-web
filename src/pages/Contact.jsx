@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import axios from 'axios';
 import PageTransition from '../components/PageTransition';
 import { useSite } from '../context/SiteContext';
 
 const Contact = () => {
-    const { settings } = useSite();
+    const { settings, loading } = useSite();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
         subject: 'Genel Bilgi',
         message: ''
     });
-    const [status, setStatus] = useState('idle'); // idle, sending, success, error
+    const [status, setStatus] = useState('idle');
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -21,7 +21,6 @@ const Contact = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setStatus('sending');
-
         try {
             await axios.post('http://localhost:3000/messages', {
                 ...formData,
@@ -30,7 +29,6 @@ const Contact = () => {
             });
             setStatus('success');
             setFormData({ name: '', email: '', subject: 'Genel Bilgi', message: '' });
-
             setTimeout(() => setStatus('idle'), 3000);
         } catch (error) {
             console.error(error);
@@ -39,131 +37,130 @@ const Contact = () => {
         }
     };
 
+    if (loading) return <div className="min-h-screen bg-white" />;
+
     const contactInfo = settings?.contact || {};
 
     return (
         <PageTransition>
-            <div className="bg-gray-50 min-h-screen py-20">
-                <div className="max-w-7xl mx-auto px-4">
-                    <div className="text-center mb-16">
-                        <h1 className="text-4xl font-bold text-primary mb-4">İletişime Geçin</h1>
-                        <p className="text-gray-600">Projeleriniz ve sorularınız için bize ulaşın.</p>
+            <div className="bg-white min-h-screen font-outfit pt-20">
+                <div className="bg-primary py-32 text-center text-white relative overflow-hidden">
+                    <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+                    <div className="relative z-10 max-w-4xl mx-auto px-6">
+                        <span className="text-accent font-medium tracking-[0.5em] uppercase text-xs mb-6 block">İLETİŞİM</span>
+                        <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tighter">Bizimle <br /><span className="italic font-light text-accent">Bağlantı Kurun</span></h1>
+                        <p className="text-gray-400 font-light text-lg">Projeleriniz için özel çözümler ve danışmanlık.</p>
                     </div>
+                </div>
 
-                    <div className="grid md:grid-cols-2 gap-10">
-                        {/* Contact Info */}
-                        <div className="bg-white p-8 rounded-lg shadow-lg h-full">
-                            <h2 className="text-2xl font-bold text-primary mb-6">Ofis & Fabrika</h2>
-
-                            <div className="space-y-6">
-                                <div className="flex items-start space-x-4">
-                                    <div className="bg-primary/10 p-3 rounded-full">
-                                        <MapPin className="h-6 w-6 text-primary" />
+                <div className="max-w-7xl mx-auto px-6 py-40">
+                    <div className="grid md:grid-cols-5 gap-24 items-start">
+                        {/* Contact Info - Column 1 (2/5) */}
+                        <div className="md:col-span-2 space-y-16">
+                            <div>
+                                <h2 className="text-3xl font-bold text-primary mb-12 tracking-tight">Merkez Ofis</h2>
+                                <div className="space-y-12">
+                                    <div className="group">
+                                        <div className="flex items-center space-x-4 mb-4">
+                                            <div className="w-10 h-px bg-accent"></div>
+                                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-accent">KONUM</span>
+                                        </div>
+                                        <p className="text-primary text-lg font-light leading-relaxed">
+                                            {contactInfo.address || 'Moderna Tower, Floor 42, Levent / İstanbul'}
+                                        </p>
                                     </div>
-                                    <div>
-                                        <h3 className="font-bold text-gray-800">Adres</h3>
-                                        <p className="text-gray-600">{contactInfo.address || 'Organize Sanayi Bölgesi, 4. Cadde No: 12 Başakşehir / İstanbul'}</p>
+
+                                    <div className="group">
+                                        <div className="flex items-center space-x-4 mb-4">
+                                            <div className="w-10 h-px bg-accent"></div>
+                                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-accent">TELEFON</span>
+                                        </div>
+                                        <p className="text-primary text-2xl font-bold tracking-tighter">
+                                            {contactInfo.phone || '+90 (212) 999 00 00'}
+                                        </p>
+                                    </div>
+
+                                    <div className="group">
+                                        <div className="flex items-center space-x-4 mb-4">
+                                            <div className="w-10 h-px bg-accent"></div>
+                                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-accent">E-POSTA</span>
+                                        </div>
+                                        <p className="text-primary text-lg font-light border-b border-primary/10 w-fit pb-1 hover:border-accent transition-all">
+                                            {contactInfo.email || 'hello@modernainsaat.com'}
+                                        </p>
                                     </div>
                                 </div>
-
-                                <div className="flex items-start space-x-4">
-                                    <div className="bg-primary/10 p-3 rounded-full">
-                                        <Phone className="h-6 w-6 text-primary" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold text-gray-800">Telefon</h3>
-                                        <p className="text-gray-600">{contactInfo.phone || '+90 (212) 555 00 00'}</p>
-                                        <p className="text-gray-500 text-sm">Hafta içi 08:00 - 18:00</p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-start space-x-4">
-                                    <div className="bg-primary/10 p-3 rounded-full">
-                                        <Mail className="h-6 w-6 text-primary" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold text-gray-800">E-Posta</h3>
-                                        <p className="text-gray-600">{contactInfo.email || 'info@fabrikacorp.com'}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="mt-10 h-64 bg-gray-200 rounded-lg flex items-center justify-center relative overflow-hidden group">
-                                {/* Map Placeholder - Could be made dynamic if we had map URL in settings */}
-                                <div className="absolute inset-0 bg-gray-300"></div>
-                                <span className="relative z-10 text-gray-500 font-semibold group-hover:scale-105 transition-transform">Harita</span>
                             </div>
                         </div>
 
-                        {/* Contact Form */}
-                        <div className="bg-white p-8 rounded-lg shadow-lg">
-                            <h2 className="text-2xl font-bold text-primary mb-6">Mesaj Gönderin</h2>
-                            <form className="space-y-6" onSubmit={handleSubmit}>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Adınız Soyadınız</label>
+                        {/* Contact Form - Column 2 (3/5) */}
+                        <div className="md:col-span-3 bg-gray-50 p-12 md:p-20 shadow-sm border border-gray-100">
+                            <h2 className="text-3xl font-bold text-primary mb-12">Proje Talebi Formu</h2>
+                            <form className="grid grid-cols-1 md:grid-cols-2 gap-8" onSubmit={handleSubmit}>
+                                <div className="space-y-2">
+                                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">İsim Soyisim</label>
                                     <input
                                         required
                                         type="text"
                                         name="name"
                                         value={formData.name}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all"
-                                        placeholder="Adınız"
+                                        className="w-full bg-transparent border-b border-gray-300 py-3 focus:border-accent outline-none font-light text-primary transition-all transition-duration-500"
                                     />
                                 </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">E-Posta Adresiniz</label>
+                                <div className="space-y-2">
+                                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">E-Posta</label>
                                     <input
                                         required
                                         type="email"
                                         name="email"
                                         value={formData.email}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all"
-                                        placeholder="kullanici@mail.com"
+                                        className="w-full bg-transparent border-b border-gray-300 py-3 focus:border-accent outline-none font-light text-primary transition-all"
                                     />
                                 </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Konu</label>
+                                <div className="md:col-span-2 space-y-2">
+                                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">İlginiz</label>
                                     <select
                                         name="subject"
                                         value={formData.subject}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all"
+                                        className="w-full bg-transparent border-b border-gray-300 py-3 focus:border-accent outline-none font-light text-primary transition-all"
                                     >
-                                        <option>Genel Bilgi</option>
-                                        <option>Ürün Talebi</option>
-                                        <option>Teknik Destek</option>
-                                        <option>İnsan Kaynakları</option>
+                                        <option>Mimari Tasarım</option>
+                                        <option>Konut Projeleri</option>
+                                        <option>Ticari Yapılar</option>
+                                        <option>Danışmanlık</option>
                                     </select>
                                 </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Mesajınız</label>
+                                <div className="md:col-span-2 space-y-2">
+                                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Mesajınız</label>
                                     <textarea
                                         required
                                         name="message"
                                         value={formData.message}
                                         onChange={handleChange}
                                         rows="4"
-                                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all"
-                                        placeholder="Mesajınızı buraya yazınız..."
+                                        className="w-full bg-transparent border-b border-gray-300 py-3 focus:border-accent outline-none font-light text-primary transition-all resize-none"
                                     ></textarea>
                                 </div>
-                                <button
-                                    type="submit"
-                                    disabled={status === 'sending' || status === 'success'}
-                                    className={`w-full font-bold py-4 rounded-lg transition-all duration-300 flex items-center justify-center text-white
-                                        ${status === 'success' ? 'bg-green-600 hover:bg-green-700' :
-                                            status === 'error' ? 'bg-red-600 hover:bg-red-700' :
-                                                'bg-primary hover:bg-primary-light'
-                                        }
-                                    `}
-                                >
-                                    {status === 'sending' && <span className="animate-pulse">Gönderiliyor...</span>}
-                                    {status === 'success' && '✨ Mesajınız İletildi!'}
-                                    {status === 'error' && 'Hata Oluştu, Tekrar Deneyin'}
-                                    {status === 'idle' && <><Send className="w-5 h-5 mr-2" /> Gönder</>}
-                                </button>
+                                <div className="md:col-span-2 pt-8">
+                                    <button
+                                        type="submit"
+                                        disabled={status === 'sending' || status === 'success'}
+                                        className={`group flex items-center space-x-6 text-[11px] font-extrabold tracking-[0.4em] uppercase transition-all duration-500
+                                            ${status === 'success' ? 'text-green-600' : 'text-primary hover:text-accent'}
+                                        `}
+                                    >
+                                        <span>
+                                            {status === 'sending' ? 'GÖNDERİLİYOR' : status === 'success' ? 'MESAJINIZ ALINDI' : 'FORMU GÖNDERİN'}
+                                        </span>
+                                        <div className="relative">
+                                            <div className="w-16 h-px bg-primary group-hover:bg-accent group-hover:w-24 transition-all duration-500"></div>
+                                            <Send className="w-3 h-3 absolute -right-2 -top-1" />
+                                        </div>
+                                    </button>
+                                </div>
                             </form>
                         </div>
                     </div>

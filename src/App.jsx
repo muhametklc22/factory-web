@@ -4,10 +4,12 @@ import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import About from './pages/About';
 import Products from './pages/Products';
 import Contact from './pages/Contact';
+import Services from './pages/Services';
 import { SiteProvider } from './context/SiteContext';
 
 function AnimatedRoutes() {
@@ -17,9 +19,10 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/production" element={<Products />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/hakkimizda" element={<About />} />
+        <Route path="/projeler" element={<Products />} />
+        <Route path="/hizmetler" element={<Services />} />
+        <Route path="/iletisim" element={<Contact />} />
       </Routes>
     </AnimatePresence>
   );
@@ -51,6 +54,7 @@ function App() {
   return (
     <SiteProvider>
       <Router>
+        <ScrollToTop />
         <Navbar />
         <AnimatedRoutes />
         <Footer />

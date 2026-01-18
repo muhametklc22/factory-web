@@ -8,23 +8,27 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#002B49', // Deep Corporate Blue
-          light: '#00406C',
-          dark: '#001829',
+          DEFAULT: 'var(--color-primary, #111827)', // Dynamic or Fallback Deep Charcoal
+          light: 'var(--color-primary-light, #1f2937)',
+          dark: 'var(--color-primary-dark, #030712)',
         },
         secondary: {
-          DEFAULT: '#64748B', // Steel Grey
-          light: '#94A3B8',
-          dark: '#334155',
+          DEFAULT: '#374151',
+          light: '#4b5563',
+          dark: '#111827',
         },
         accent: {
-          DEFAULT: '#D4AF37', // Premium Gold
-          light: '#F4CF57',
-          dark: '#B49326',
+          DEFAULT: 'var(--color-accent, #c2a16d)', // Dynamic or Fallback Gold
+          light: 'var(--color-accent-light, #d4bc91)',
+          dark: 'var(--color-accent-dark, #a6824b)',
         }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        outfit: ['Outfit', 'sans-serif'],
+      },
+      backgroundImage: {
+        'grid-pattern': "url('https://www.transparenttextures.com/patterns/carbon-fibre.png')",
       }
     },
   },

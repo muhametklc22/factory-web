@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply antialiased text-gray-800 bg-gray-50;
+    @apply antialiased text-gray-900 bg-white font-outfit;
     font-feature-settings: "cv11", "ss01";
   }
 }

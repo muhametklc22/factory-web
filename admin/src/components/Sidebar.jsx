@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, Settings, FileText, Mail, Users, LogOut } from 'lucide-react';
+import { LayoutDashboard, Settings, FileText, Mail, Users, LogOut, Layout } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Sidebar = () => {
@@ -7,6 +7,7 @@ const Sidebar = () => {
 
     const menuItems = [
         { icon: <LayoutDashboard size={20} />, label: 'Panel', path: '/' },
+        { icon: <Layout size={20} />, label: 'Proje Yönetimi', path: '/projects' },
         { icon: <FileText size={20} />, label: 'İçerik Yönetimi', path: '/content' },
         { icon: <Mail size={20} />, label: 'Gelen Kutusu', path: '/inbox' },
         { icon: <Users size={20} />, label: 'Kullanıcılar', path: '/users' },
@@ -14,10 +15,10 @@ const Sidebar = () => {
     ];
 
     return (
-        <div className="w-64 bg-primary-dark text-white fixed h-full flex flex-col shadow-xl z-50">
+        <div className="w-64 bg-primary text-white fixed h-full flex flex-col shadow-xl z-50 border-r border-white/5">
             <div className="p-6 border-b border-white/10 flex items-center space-x-3">
-                <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center font-bold text-primary-dark">F</div>
-                <span className="text-xl font-bold tracking-tight">Fabrika<span className="text-accent">Admin</span></span>
+                <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center font-bold text-primary-dark">M</div>
+                <span className="text-xl font-bold tracking-tight">Moderna<span className="text-accent">Admin</span></span>
             </div>
 
             <nav className="flex-1 py-6 px-4 space-y-2">

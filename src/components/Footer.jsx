@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Linkedin, Facebook, Instagram, Factory, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Facebook, Instagram, ArrowRight } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { Link } from 'react-router-dom';
 
@@ -14,14 +14,14 @@ const Footer = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                     {/* Brand Column */}
                     <div>
-                        <div className="flex items-center space-x-2 mb-6 text-white">
-                            <Factory className="h-8 w-8 text-accent" />
-                            <span className="font-bold text-2xl tracking-wider uppercase">
-                                {settings?.siteName || 'FabrikaCorp'}
+                        <div className="flex flex-col mb-8 text-white">
+                            <span className="font-extrabold text-3xl italic tracking-tighter text-accent leading-none">M</span>
+                            <span className="font-black text-xl tracking-[0.2em] uppercase mt-2">
+                                {settings?.siteName || 'MODERNA'}
                             </span>
                         </div>
-                        <p className="text-sm leading-relaxed mb-6 text-gray-500">
-                            {settings?.slogan || 'Endüstriyel mükemmellik merkezi.'}
+                        <p className="text-xs leading-relaxed mb-8 text-gray-500 uppercase tracking-widest">
+                            {settings?.slogan || 'Mimari ve Prestijli Konut Projeleri.'}
                         </p>
                         <div className="flex space-x-4">
                             {settings?.social?.linkedin && <SocialIcon icon={<Linkedin className="h-5 w-5" />} href={settings.social.linkedin} />}
@@ -79,7 +79,7 @@ const Footer = () => {
                 </div>
 
                 <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
-                    <p>{settings?.copyrightText || '&copy; 2024 FabrikaCorp. Tüm hakları saklıdır.'}</p>
+                    <p>{settings?.copyrightText || '© 2024 Modernaİnşaat. Tüm hakları saklıdır.'}</p>
                     <div className="flex space-x-6 mt-4 md:mt-0">
                         <a href="#" className="hover:text-white transition-colors">Gizlilik Politikası</a>
                         <a href="#" className="hover:text-white transition-colors">Kullanım Şartları</a>

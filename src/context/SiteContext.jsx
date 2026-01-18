@@ -13,6 +13,7 @@ export const SiteProvider = ({ children }) => {
     const [process, setProcess] = useState([]);
     const [testimonials, setTestimonials] = useState([]);
     const [cta, setCta] = useState(null);
+    const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -26,7 +27,8 @@ export const SiteProvider = ({ children }) => {
                     aboutRes,
                     processRes,
                     testimonialsRes,
-                    ctaRes
+                    ctaRes,
+                    productsRes
                 ] = await Promise.all([
                     axios.get('http://localhost:3000/settings'),
                     axios.get('http://localhost:3000/menu'),
@@ -35,7 +37,8 @@ export const SiteProvider = ({ children }) => {
                     axios.get('http://localhost:3000/aboutSection'),
                     axios.get('http://localhost:3000/process'),
                     axios.get('http://localhost:3000/testimonials'),
-                    axios.get('http://localhost:3000/cta')
+                    axios.get('http://localhost:3000/cta'),
+                    axios.get('http://localhost:3000/products')
                 ]);
 
                 setSettings(settingsRes.data);
@@ -46,6 +49,18 @@ export const SiteProvider = ({ children }) => {
                 setProcess(processRes.data.sort((a, b) => a.order - b.order));
                 setTestimonials(testimonialsRes.data.sort((a, b) => a.order - b.order));
                 setCta(ctaRes.data);
+                setProducts(productsRes.data);
+
+                // Apply Dynamic Branding Colors
+                if (settingsRes.data.branding) {
+                    const { primary, accent } = settingsRes.data.branding;
+                    const root = document.documentElement;
+                    if (primary) root.style.setProperty('--color-primary', primary);
+                    if (accent) root.style.setProperty('--color-accent', accent);
+
+                    // Add subtle variations for light/dark if needed, or stick to simple for now
+                    // You could add logic here to generate lighter/darker shades if required
+                }
             } catch (error) {
                 console.error("CMS Data Fetch Error:", error);
             } finally {
@@ -65,6 +80,7 @@ export const SiteProvider = ({ children }) => {
         process,
         testimonials,
         cta,
+        products,
         loading
     };
 

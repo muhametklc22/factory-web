@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Mail, Trash2, CheckCircle, Search, Clock } from 'lucide-react';
+import { Mail, Trash2, CheckCircle, Search, Clock, Info, ShieldAlert } from 'lucide-react';
 
 const Inbox = () => {
     const [messages, setMessages] = useState([]);
@@ -27,9 +27,7 @@ const Inbox = () => {
         try {
             await axios.delete(`http://localhost:3000/messages/${id}`);
             setMessages(prev => prev.filter(m => m.id !== id));
-        } catch (error) {
-            console.error(error);
-        }
+        } catch (error) { console.error(error); }
     };
 
     const handleMarkAsRead = async (id, currentStatus) => {
@@ -37,79 +35,91 @@ const Inbox = () => {
             const msg = messages.find(m => m.id === id);
             await axios.put(`http://localhost:3000/messages/${id}`, { ...msg, read: !currentStatus });
             setMessages(prev => prev.map(m => m.id === id ? { ...m, read: !currentStatus } : m));
-        } catch (error) {
-            console.error(error);
-        }
+        } catch (error) { console.error(error); }
     };
 
     const filteredMessages = messages.filter(m =>
         m.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         m.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        m.subject.toLowerCase().includes(searchTerm.toLowerCase())
+        (m.subject && m.subject.toLowerCase().includes(searchTerm.toLowerCase()))
     );
 
-    if (loading) return <div className="p-10">Mesajlar yükleniyor...</div>;
+    if (loading) return <div className="p-20 text-center"><ShieldAlert className="animate-pulse mx-auto text-accent" size={40} /></div>;
 
     return (
-        <div className="p-6 max-w-6xl mx-auto">
-            <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl font-bold text-gray-800">Gelen Kutusu</h1>
-                <div className="relative">
-                    <Search className="absolute left-3 top-2.5 text-gray-400" size={20} />
+        <div className="p-8 max-w-7xl mx-auto pb-20 font-outfit">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+                <div>
+                    <h1 className="text-3xl font-black text-gray-900 tracking-tighter">İletişim <span className="text-accent">Merkezi</span></h1>
+                    <p className="text-gray-500 font-medium tracking-tight">Potansiyel müşterilerinizden gelen tüm talepler burada listelenir.</p>
+                </div>
+                <div className="relative w-full md:w-80">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                     <input
                         type="text"
-                        placeholder="Mesajlarda ara..."
+                        placeholder="İsim veya e-posta ile ara..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none w-64"
+                        className="w-full pl-12 pr-4 py-3 bg-white border border-gray-100 rounded-2xl shadow-sm outline-none focus:ring-2 focus:ring-accent/20 transition-all font-medium text-sm"
                     />
                 </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
+            <div className="grid grid-cols-1 gap-6">
                 {filteredMessages.length === 0 ? (
-                    <div className="p-10 text-center text-gray-500">
-                        <Mail className="mx-auto h-12 w-12 text-gray-300 mb-4" />
-                        <p>Henüz hiç mesajınız yok veya aramanızla eşleşen mesaj bulunamadı.</p>
+                    <div className="p-20 bg-white rounded-[2.5rem] border border-gray-100 text-center shadow-sm">
+                        <div className="w-20 h-20 bg-gray-50 rounded-3xl flex items-center justify-center mx-auto mb-6 text-gray-300">
+                            <Mail size={40} />
+                        </div>
+                        <h3 className="text-xl font-bold text-gray-800 mb-2">Henüz Mesaj Yok</h3>
+                        <p className="text-gray-500 text-sm max-w-xs mx-auto">Sitenizdeki iletişim formu üzerinden mesaj geldiğinde burada görünecektir.</p>
                     </div>
                 ) : (
-                    <div className="divide-y">
-                        {filteredMessages.map((msg) => (
-                            <div key={msg.id} className={`p-6 hover:bg-gray-50 transition-colors ${!msg.read ? 'bg-blue-50/50' : ''}`}>
-                                <div className="flex justify-between items-start mb-2">
-                                    <div className="flex items-center space-x-3">
-                                        <h3 className={`font-bold text-lg ${!msg.read ? 'text-primary' : 'text-gray-700'}`}>{msg.name}</h3>
-                                        <span className="text-sm text-gray-500">&lt;{msg.email}&gt;</span>
-                                        {!msg.read && <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">YENİ</span>}
+                    filteredMessages.map((msg) => (
+                        <div
+                            key={msg.id}
+                            className={`relative bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1 ${!msg.read ? 'ring-2 ring-accent/20 bg-gradient-to-r from-accent/5 to-transparent' : ''}`}
+                        >
+                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                                <div className="flex items-center gap-4">
+                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-lg ${!msg.read ? 'bg-accent text-white' : 'bg-gray-100 text-gray-400'}`}>
+                                        {msg.name.charAt(0).toUpperCase()}
                                     </div>
-                                    <div className="text-sm text-gray-400 flex items-center">
-                                        <Clock size={14} className="mr-1" />
-                                        {new Date(msg.date).toLocaleDateString('tr-TR')} {new Date(msg.date).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}
+                                    <div>
+                                        <h3 className="font-black text-gray-900 leading-tight">{msg.name}</h3>
+                                        <p className="text-xs font-bold text-gray-400 tracking-tight">{msg.email}</p>
                                     </div>
+                                    {!msg.read && <span className="text-[10px] font-black bg-accent text-white px-3 py-1 rounded-full uppercase tracking-widest">YENİ</span>}
                                 </div>
-
-                                <h4 className="font-semibold text-gray-800 mb-2">{msg.subject}</h4>
-                                <p className="text-gray-600 leading-relaxed mb-4 whitespace-pre-line">{msg.message}</p>
-
-                                <div className="flex justify-start space-x-4">
-                                    <button
-                                        onClick={() => handleMarkAsRead(msg.id, msg.read)}
-                                        className={`flex items-center text-sm font-medium px-3 py-1.5 rounded transition-colors ${msg.read ? 'text-gray-500 hover:bg-gray-200' : 'text-green-600 bg-green-50 hover:bg-green-100'}`}
-                                    >
-                                        <CheckCircle size={16} className="mr-2" />
-                                        {msg.read ? 'Okunmadı Olarak İşaretle' : 'Okundu Olarak İşaretle'}
-                                    </button>
-                                    <button
-                                        onClick={() => handleDelete(msg.id)}
-                                        className="flex items-center text-sm font-medium px-3 py-1.5 rounded text-red-500 hover:bg-red-50 transition-colors"
-                                    >
-                                        <Trash2 size={16} className="mr-2" />
-                                        Sil
-                                    </button>
+                                <div className="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest bg-gray-50 px-4 py-2 rounded-xl">
+                                    <Clock size={14} className="mr-2" />
+                                    {new Date(msg.date).toLocaleDateString('tr-TR')} &bull; {new Date(msg.date).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}
                                 </div>
                             </div>
-                        ))}
-                    </div>
+
+                            <div className="mb-8">
+                                <h4 className="text-sm font-black text-accent uppercase tracking-widest mb-3">{msg.subject || 'Konu Belirtilmedi'}</h4>
+                                <p className="text-gray-600 font-medium leading-relaxed whitespace-pre-line text-sm max-w-4xl">{msg.message}</p>
+                            </div>
+
+                            <div className="flex items-center gap-4 pt-6 border-t border-gray-50">
+                                <button
+                                    onClick={() => handleMarkAsRead(msg.id, msg.read)}
+                                    className={`flex items-center text-[11px] font-black uppercase tracking-widest px-6 py-2.5 rounded-xl transition-all ${msg.read ? 'bg-gray-50 text-gray-400 hover:bg-gray-100' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}
+                                >
+                                    <CheckCircle size={16} className="mr-2" />
+                                    {msg.read ? 'Okunmadı' : 'Okundu Yap'}
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(msg.id)}
+                                    className="flex items-center text-[11px] font-black uppercase tracking-widest px-6 py-2.5 rounded-xl text-red-500 hover:bg-red-50 transition-all"
+                                >
+                                    <Trash2 size={16} className="mr-2" />
+                                    Sil
+                                </button>
+                            </div>
+                        </div>
+                    ))
                 )}
             </div>
         </div>

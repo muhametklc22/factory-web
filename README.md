@@ -1,16 +1,63 @@
-# React + Vite
+# 🏗️ Moderna İnşaat - Full Headless CMS & Kurumsal Web Sitesi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Modernaİnşaat, modern mimari ve inşaat projeleri için geliştirilmiş, **Tam Yönetilebilir (Headless CMS)** mimariye sahip, premium bir kurumsal web sitesi projesidir. PHP tabanlı güçlü admin paneli sayesinde sitenin içeriği, görselleri, menüleri ve teknik ayarları tek bir merkezden, kod bilgisi gerekmeden yönetilebilir.
 
-Currently, two official plugins are available:
+![image](https://i.ibb.co/vzG7M7R/moderna-light.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Öne Çıkan Özellikler
 
-## React Compiler
+*   **🛠️ Full Headless CMS:** Sitedeki her metin, başlık, istatistik ve görsel veritabanı üzerinden yönetilir. Front-end tamamen dinamiktir.
+*   **💎 Premium Tasarım:** "Moderna Clean" estetiğiyle (Light mode, cam efekti, Outfit fontu) üst segment bir kullanıcı deneyimi.
+*   **📱 Akıllı WhatsApp Entegrasyonu:** Admin panelinden tek tıkla yönetilebilen yüzen WhatsApp destek butonu.
+*   **🗺️ Google Maps Entegrasyonu:** İletişim sayfasında dinamik, admin panelinden kodu değiştirilebilir harita alanı.
+*   **🖼️ Hibrit Medya Yönetimi:** Görsel yükleyici (Upload) veya doğrudan URL girişi ile esnek medya yönetimi.
+*   **📊 Gelişmiş İstatistik Paneli:** Dashboard üzerinden site trafiği ve genel verilerin takibi.
+*   **✉️ Dinamik Mesaj Sistemi:** İletişim formundan gelen mesajların admin panelinde listelenmesi ve yönetilmesi.
+*   **🚀 Performans Odaklı:** Lenis Smooth Scroll ve AOS (Animate On Scroll) ile akıcı ve modern animasyonlar.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Kullanılan Teknolojiler
 
-## Expanding the ESLint configuration
+*   **Backend:** PHP 8.x, MySQL (PDO)
+*   **Frontend:** HTML5, CSS3, Tailwind CSS, Vanilla JavaScript
+*   **Kütüphaneler:** Lucide Icons, AOS Animations, Lenis Scroll
+*   **UI/UX:** Moderna Clean Design System
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Kurulum Adımları
+
+Projeyi kendi ortamınızda (XAMPP/WAMP/MAMP) çalıştırmak için şu adımları izleyin:
+
+### 1. Dosyaları Hazırlayın
+Projeyi `htdocs` (veya sunucunuzun public klasörü) içine klonlayın veya kopyalayın.
+
+### 2. Veritabanı Kurulumu
+1. `localhost/phpmyadmin` adresine gidin.
+2. `modernainsaat_db` adında yeni bir veritabanı oluşturun.
+3. Proje klasöründeki `database.sql` dosyasını içe aktarın (Import).
+
+### 3. Bağlantı Ayarları
+`api/connect.php` dosyasını açarak veritabanı kullanıcı adınızı ve şifrenizi kontrol edin (Varsayılan: `root` / şifresiz).
+
+### 4. Kurulum Scriptini Çalıştırın (Opsiyonel)
+Terminal üzerinden `sistemi_kur_ve_baslat.bat` dosyasını çalıştırarak veritabanı tablolarının otomatik kontrol edilmesini sağlayabilirsiniz.
+
+### 5. Admin Paneli Girişi
+*   **URL:** `localhost/proje_klasoru/admin`
+*   **Kullanıcı Adı:** `admin` (veya veritabanında tanımlı kullanıcı)
+*   **Şifre:** `123456` (veya veritabanında tanımlı şifre)
+
+## 📁 Proje Yapısı
+```text
+/admin       -> CMS Yönetim Paneli (Moderna Clean UI)
+/api         -> Veritabanı ve API servisleri
+/uploads     -> Yüklenen görsellerin depolandığı alan
+/assets      -> Statik CSS ve JS dosyaları (AOS, Lucide vb.)
+index.php    -> Ana sayfa
+functions.php-> Header/Footer ve çekirdek fonksiyonlar
+```
+
+## 🤝 Katkıda Bulunma
+Bu projeyi geliştirmek isterseniz lütfen bir branch açın ve pull request gönderin. Her türlü katkıya açığız!
+
+---
+
+**Designed & Developed with Passion** 🏛️✨

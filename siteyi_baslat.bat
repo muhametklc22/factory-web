@@ -1,13 +1,21 @@
 @echo off
-title Fabrika Web Sitesi Baslatici
+title Modernaİnşaat - Web Sitesi Başlatıcı
+color 0E
 echo.
-echo FabrikaCorp Web Sitesi Baslatiliyor...
+echo ===================================================
+echo   MODERNA İNŞAAT - WEB SİTESİ BAŞLATILIYOR
+echo ===================================================
 echo.
-echo Gerekli paketler kontrol ediliyor...
-call npm install
+
+if not exist "node_modules\" (
+    echo Gerekli paketler eksik, yükleniyor...
+    call npm install
+)
+
 echo.
-echo Sunucu baslatiliyor. Tarayiciniz otomatik acilacak...
-echo Durdurmak icin bu pencereyi kapatin veya CTRL+C yapin.
+echo Sunucu başlatılıyor. Tarayıcınızda açmak için http://localhost:5173 adresine gidin.
 echo.
-call npm run dev -- --open
+echo Durdurmak için bu pencereyi kapatın veya CTRL+C yapın.
+echo.
+call npm run dev
 pause
