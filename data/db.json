@@ -1,0 +1,429 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "username": "admin",
+      "password": "589dfe95deb07733ff567bdade4d8598a4150c161752775eabedcf8f3ac2a710",
+      "role": "admin"
+    }
+  ],
+  "settings": {
+    "company": "Karadeniz Fındık",
+    "phone": "+90 454 123 45 67",
+    "whatsapp": "905451234567",
+    "email": "info@karadenizfindik.com",
+    "address": "Organize Sanayi Bölgesi 3. Cad. No:18, Giresun",
+    "hours": "Pazartesi–Cuma 08:00–18:00",
+    "social": {
+      "instagram": "https://instagram.com",
+      "linkedin": "https://linkedin.com"
+    },
+    "announcement": {
+      "text": "2026 hasat sezonu için numune ve teklif taleplerinizi bekliyoruz.",
+      "active": true
+    },
+    "maintenance": false,
+    "harvestDate": "2027-08-15",
+    "usdRate": 34.5
+  },
+  "products": [
+    {
+      "id": "p-natural",
+      "name": "Natürel İç Fındık",
+      "category": "Natürel",
+      "calibre": "9–11 / 11–13 / 13–15 mm",
+      "description": "Giresun ve Levant menşeli, seçilmiş ve optik ayrılmış iç fındık.",
+      "price": 8.75,
+      "image": "assets/macro-kernel.jpg"
+    },
+    {
+      "id": "p-roasted",
+      "name": "Kavrulmuş Fındık",
+      "category": "Kavrulmuş",
+      "calibre": "11–13 / 13–15 mm",
+      "description": "Zarı alınmış, kontrollü kavurma ile çıtır ve aromatik.",
+      "price": 10.2,
+      "image": "assets/roasted-bowl.jpg"
+    },
+    {
+      "id": "p-chopped",
+      "name": "Kıyılmış Fındık",
+      "category": "İşlenmiş",
+      "calibre": "2–4 / 4–6 / 6–8 mm",
+      "description": "Pastacılık ve çikolata uygulamaları için eşit kıyım.",
+      "price": 9.6,
+      "image": "assets/products-flatlay.jpg"
+    },
+    {
+      "id": "p-flour",
+      "name": "Fındık Unu",
+      "category": "İşlenmiş",
+      "calibre": "< 1 mm",
+      "description": "Glutensiz reçeteler için ince öğütülmüş fındık unu.",
+      "price": 7.9,
+      "image": "assets/macro-kernel.jpg"
+    },
+    {
+      "id": "p-butter",
+      "name": "Fındık Ezmesi",
+      "category": "İşlenmiş",
+      "calibre": "İnce öğütüm",
+      "description": "Katkısız, %100 fındık ezmesi; 5, 20 ve 200 kg seçenekleri.",
+      "price": 11.4,
+      "image": "assets/products-flatlay.jpg"
+    },
+    {
+      "id": "p-oil",
+      "name": "Soğuk Sıkım Fındık Yağı",
+      "category": "İşlenmiş",
+      "calibre": "Filtrelenmiş",
+      "description": "Aroması korunmuş, soğuk sıkım premium fındık yağı.",
+      "price": 14.8,
+      "image": "assets/roasted-bowl.jpg"
+    }
+  ],
+  "news": [
+    {
+      "id": "n-1",
+      "title": "2026 hasat sezonuna hazırız",
+      "summary": "Bahçeden fabrikaya izlenebilir tedarik planımızı yeniledik.",
+      "body": "Üretici ortaklarımızla birlikte yeni sezonda kalite ve sürdürülebilirlik hedeflerimizi büyütüyoruz.",
+      "date": "2026-05-20",
+      "published": true,
+      "image": "assets/orchard.jpg"
+    },
+    {
+      "id": "n-2",
+      "title": "Yeni optik ayırma hattı devrede",
+      "summary": "Saniyede 1.200 taneyi tarayan hattımız kapasitemizi artırdı.",
+      "body": "Yeni nesil kameralarımız renk ve şekil kusurlarını daha hassas ayırıyor.",
+      "date": "2026-04-14",
+      "published": true,
+      "image": "assets/factory-line.jpg"
+    },
+    {
+      "id": "n-3",
+      "title": "Sürdürülebilir ambalaj adımı",
+      "summary": "Geri dönüştürülebilir ambalaj kullanımını artırıyoruz.",
+      "body": "Tedarik zincirimizde atığı azaltan yeni paketleme seçeneklerini müşterilerimize sunuyoruz.",
+      "date": "2026-03-08",
+      "published": true,
+      "image": "assets/products-flatlay.jpg"
+    }
+  ],
+  "faq": [
+    {
+      "id": "f-1",
+      "question": "Minimum sipariş miktarı nedir?",
+      "answer": "Standart ihracat siparişlerinde minimum miktar 1 tondur.",
+      "order": 1
+    },
+    {
+      "id": "f-2",
+      "question": "Hangi ambalaj seçenekleri mevcut?",
+      "answer": "25 kg vakum, 10 kg azot dolgulu ve 1.000 kg big-bag seçeneklerimiz vardır.",
+      "order": 2
+    },
+    {
+      "id": "f-3",
+      "question": "Numune gönderiyor musunuz?",
+      "answer": "Evet, teklif formu üzerinden ürün ve teslimat bilgilerinizi iletmeniz yeterlidir.",
+      "order": 3
+    },
+    {
+      "id": "f-4",
+      "question": "Teslimat süresi ne kadar?",
+      "answer": "Stoklu ürünlerde 7–14 iş günü içinde sevkiyat planlanır.",
+      "order": 4
+    },
+    {
+      "id": "f-5",
+      "question": "Analiz belgelerini paylaşabilir misiniz?",
+      "answer": "Her parti için analiz ve izlenebilirlik belgeleri satış ekibimiz tarafından paylaşılır.",
+      "order": 5
+    },
+    {
+      "id": "f-6",
+      "question": "Hangi ülkelere ihracat yapıyorsunuz?",
+      "answer": "Avrupa, Orta Doğu, Kuzey Amerika ve Asya'ya düzenli ihracat yapıyoruz.",
+      "order": 6
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t-1",
+      "name": "Marco Rossi",
+      "company": "Dolce Italia",
+      "text": "Her sevkiyatta aynı kalibre ve aromayı alıyoruz. Güvenilir bir iş ortağı.",
+      "rating": 5
+    },
+    {
+      "id": "t-2",
+      "name": "Ayşe Demir",
+      "company": "Anadolu Gıda",
+      "text": "Numune sürecinden teslimata kadar hızlı ve şeffaf iletişim.",
+      "rating": 5
+    },
+    {
+      "id": "t-3",
+      "name": "Thomas Weber",
+      "company": "Nusswerk GmbH",
+      "text": "Kavrulmuş ürünlerdeki aroma standardı beklentimizin üzerinde.",
+      "rating": 5
+    },
+    {
+      "id": "t-4",
+      "name": "Sophie Laurent",
+      "company": "Maison Cacao",
+      "text": "İşlenmiş ürünler, çikolata reçetelerimize mükemmel uyum sağlıyor.",
+      "rating": 5
+    }
+  ],
+  "gallery": [
+    {
+      "id": "g-1",
+      "title": "İç fındık makro",
+      "url": "assets/macro-kernel.jpg",
+      "category": "Ürün"
+    },
+    {
+      "id": "g-2",
+      "title": "Kavrulmuş fındık",
+      "url": "assets/roasted-bowl.jpg",
+      "category": "Ürün"
+    },
+    {
+      "id": "g-3",
+      "title": "Ürün seçkisi",
+      "url": "assets/products-flatlay.jpg",
+      "category": "Ürün"
+    },
+    {
+      "id": "g-4",
+      "title": "Hasat",
+      "url": "assets/harvest-hands.jpg",
+      "category": "Ürün"
+    },
+    {
+      "id": "g-5",
+      "title": "Fındık bahçesi",
+      "url": "assets/orchard.jpg",
+      "category": "Ürün"
+    },
+    {
+      "id": "g-6",
+      "title": "Kabuk dokusu",
+      "url": "assets/macro-shell.jpg",
+      "category": "Ürün"
+    },
+    {
+      "id": "g-7",
+      "title": "Üretim hattı",
+      "url": "assets/factory-line.jpg",
+      "category": "Fabrika"
+    },
+    {
+      "id": "g-8",
+      "title": "Fındık tanesi",
+      "url": "assets/hero-crack.jpg",
+      "category": "Ürün"
+    }
+  ],
+  "prices": [
+    {
+      "id": "pr-1",
+      "name": "Giresun Kalite",
+      "value": 365,
+      "unit": "TL/kg"
+    },
+    {
+      "id": "pr-2",
+      "name": "Levant Kalite",
+      "value": 340,
+      "unit": "TL/kg"
+    },
+    {
+      "id": "pr-3",
+      "name": "Kavrulmuş",
+      "value": 425,
+      "unit": "TL/kg"
+    },
+    {
+      "id": "pr-4",
+      "name": "Fındık Unu",
+      "value": 310,
+      "unit": "TL/kg"
+    },
+    {
+      "id": "pr-5",
+      "name": "Fındık Ezmesi",
+      "value": 480,
+      "unit": "TL/kg"
+    }
+  ],
+  "orders": [
+    {
+      "id": "o-1",
+      "code": "KF-2024-0001",
+      "customer": "Dolce Italia",
+      "product": "Natürel İç Fındık",
+      "quantity": 12,
+      "status": "Hazırlanıyor",
+      "steps": [
+        {
+          "name": "Sipariş alındı",
+          "done": true
+        },
+        {
+          "name": "Üretim ve kalite kontrol",
+          "done": true
+        },
+        {
+          "name": "Sevkiyata hazırlanıyor",
+          "done": false
+        },
+        {
+          "name": "Teslim edildi",
+          "done": false
+        }
+      ],
+      "date": "2024-10-03"
+    },
+    {
+      "id": "o-2",
+      "code": "KF-2024-0002",
+      "customer": "Anadolu Gıda",
+      "product": "Kavrulmuş Fındık",
+      "quantity": 8,
+      "status": "Yolda",
+      "steps": [
+        {
+          "name": "Sipariş alındı",
+          "done": true
+        },
+        {
+          "name": "Üretim ve kalite kontrol",
+          "done": true
+        },
+        {
+          "name": "Sevkiyata hazırlanıyor",
+          "done": true
+        },
+        {
+          "name": "Teslim edildi",
+          "done": false
+        }
+      ],
+      "date": "2024-09-18"
+    },
+    {
+      "id": "o-3",
+      "code": "KF-2024-0003",
+      "customer": "Nusswerk GmbH",
+      "product": "Fındık Ezmesi",
+      "quantity": 5,
+      "status": "Teslim edildi",
+      "steps": [
+        {
+          "name": "Sipariş alındı",
+          "done": true
+        },
+        {
+          "name": "Üretim ve kalite kontrol",
+          "done": true
+        },
+        {
+          "name": "Sevkiyata hazırlanıyor",
+          "done": true
+        },
+        {
+          "name": "Teslim edildi",
+          "done": true
+        }
+      ],
+      "date": "2024-08-10"
+    }
+  ],
+  "messages": [],
+  "quotes": [],
+  "subscribers": [],
+  "visits": {
+    "total": 3,
+    "pages": {
+      "index.html": 1,
+      "siparis-takip.html": 1,
+      "iletisim.html": 1
+    },
+    "days": {
+      "2026-09-25": 3
+    }
+  },
+  "activity": [
+    {
+      "id": "log-ffa22e5453",
+      "action": "products silindi",
+      "detail": "pr-f679f2cb07",
+      "date": "2026-09-25T23:51:36"
+    },
+    {
+      "id": "log-2cf8a2f45d",
+      "action": "products güncellendi",
+      "detail": "pr-f679f2cb07",
+      "date": "2026-09-25T23:51:35"
+    },
+    {
+      "id": "log-a676a39e1e",
+      "action": "products oluşturuldu",
+      "detail": "pr-f679f2cb07",
+      "date": "2026-09-25T23:51:14"
+    },
+    {
+      "id": "log-1f4ab4af1d",
+      "action": "Teklif durumu güncellendi",
+      "detail": "q-dd9bd04ba6",
+      "date": "2026-09-25T23:47:50"
+    },
+    {
+      "id": "log-9291c94aca",
+      "action": "messages silindi",
+      "detail": "m-1782e0fd25",
+      "date": "2026-09-25T23:47:40"
+    },
+    {
+      "id": "log-8b88a57986",
+      "action": "products silindi",
+      "detail": "pr-71a99fdef7",
+      "date": "2026-09-25T23:47:40"
+    },
+    {
+      "id": "log-0040ea6570",
+      "action": "products silindi",
+      "detail": "pr-a056fb1d2a",
+      "date": "2026-09-25T23:47:40"
+    },
+    {
+      "id": "log-e1441d605a",
+      "action": "products silindi",
+      "detail": "pr-becd80b0ea",
+      "date": "2026-09-25T23:47:40"
+    },
+    {
+      "id": "log-ee8372f141",
+      "action": "products oluşturuldu",
+      "detail": "pr-becd80b0ea",
+      "date": "2026-09-25T23:47:17"
+    },
+    {
+      "id": "log-eb2f814cb1",
+      "action": "products oluşturuldu",
+      "detail": "pr-a056fb1d2a",
+      "date": "2026-09-25T23:46:33"
+    },
+    {
+      "id": "log-9680e6f40c",
+      "action": "products oluşturuldu",
+      "detail": "pr-71a99fdef7",
+      "date": "2026-09-25T23:45:09"
+    }
+  ]
+}
