@@ -1,0 +1,70 @@
+
+.fabrika-anim{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0 60px;overflow:hidden}
+.fabrika-anim .container{max-width:1200px;margin:0 auto;padding:0 20px}
+.fabrika-anim .fa-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.fabrika-anim h2{font-size:clamp(28px,4vw,44px);margin:6px 0 0;line-height:1.1}
+.fabrika-anim h2 em{color:var(--accent);font-style:normal}
+.fabrika-anim .eyebrow{color:var(--accent);letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.fa-ctrl{display:flex;gap:8px;align-items:center}
+.fa-ctrl button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit}
+.fa-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.fa-stage{position:relative;background:radial-gradient(1200px 400px at 50% 110%,#2b1c12 0%,#150d08 70%);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.fa-stage svg{display:block;width:100%;height:auto}
+.fa-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.fa-steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--muted);transition:.4s}
+.fa-steps div b{display:block;color:var(--text);margin-bottom:3px;font-size:15px}
+.fa-steps div.on{border-color:var(--accent);color:var(--text);box-shadow:0 0 0 3px rgba(217,164,91,.15) inset}
+.fa-steps div.on b{color:var(--accent)}
+@media(max-width:820px){.fa-steps{grid-template-columns:repeat(2,1fr)}.fa-steps div:last-child{grid-column:span 2}}
+/* --- animasyon: 24s döngü --- */
+.fa-stage.paused *{animation-play-state:paused!important}
+.nut-in{animation:nutIn 24s linear infinite}
+.nut-in.n2{animation-delay:-.9s}.nut-in.n3{animation-delay:-1.8s}.nut-in.n4{animation-delay:-2.7s}.nut-in.n5{animation-delay:-3.6s}
+@keyframes nutIn{0%{transform:translate(-60px,0) rotate(0)}18%{transform:translate(290px,0) rotate(720deg);opacity:1}19%{transform:translate(300px,0);opacity:0}100%{opacity:0}}
+.hopper-flow{animation:flow 24s linear infinite}
+@keyframes flow{0%,4%{opacity:0}5%,22%{opacity:1}23%,100%{opacity:0}}
+.piston{animation:piston 24s ease-in-out infinite;transform-origin:center top}
+@keyframes piston{0%,8%{transform:translateY(0)}9%,22%{transform:translateY(0)}10%,12%,14%,16%,18%,20%{transform:translateY(38px)}11%,13%,15%,17%,19%,21%{transform:translateY(0)}23%,100%{transform:translateY(0)}}
+.spark{opacity:0;animation:spark 24s linear infinite}
+@keyframes spark{10%,11%,14%,15%,18%,19%{opacity:1}12%,16%,20%,0%,9%,22%,100%{opacity:0}}
+.shell-bit{opacity:0;animation:shell 24s ease-out infinite}
+.shell-bit.b2{animation-delay:.3s}.shell-bit.b3{animation-delay:.6s}
+@keyframes shell{0%,10%{opacity:0;transform:translate(0,0)}11%{opacity:1}22%{opacity:0;transform:translate(var(--dx),80px) rotate(200deg)}100%{opacity:0}}
+.kernel-out{opacity:0;animation:kernelOut 24s linear infinite}
+.kernel-out.k2{animation-delay:-1s}.kernel-out.k3{animation-delay:-2s}.kernel-out.k4{animation-delay:-3s}.kernel-out.k5{animation-delay:-4s}.kernel-out.k6{animation-delay:-5s}
+@keyframes kernelOut{0%,12%{opacity:0;transform:translate(0,0)}13%{opacity:1}42%{opacity:1;transform:translate(430px,0)}43%,100%{opacity:0}}
+.belt-dash{stroke-dasharray:14 10;animation:belt 1.4s linear infinite}
+@keyframes belt{to{stroke-dashoffset:-24}}
+.arm{transform-origin:var(--ox) var(--oy);animation:arm 2.4s ease-in-out infinite}
+.arm.a2{animation-delay:-.8s}.arm.a3{animation-delay:-1.6s}
+@keyframes arm{0%,100%{transform:rotate(0)}40%{transform:rotate(-28deg)}55%{transform:rotate(-30deg)}}
+.head-nod{transform-origin:var(--ox) var(--oy);animation:nod 2.4s ease-in-out infinite}
+.head-nod.a2{animation-delay:-.8s}.head-nod.a3{animation-delay:-1.6s}
+@keyframes nod{0%,100%{transform:rotate(0)}45%{transform:rotate(6deg)}}
+.reject{opacity:0;animation:reject 24s ease-in infinite}
+@keyframes reject{0%,26%{opacity:0;transform:translate(0,0)}27%{opacity:1}31%{opacity:1;transform:translate(0,86px)}32%,100%{opacity:0}}
+.sort-glow{animation:glow 24s linear infinite;opacity:0}
+@keyframes glow{0%,20%{opacity:0}24%,44%{opacity:.9}48%,100%{opacity:0}}
+.sack-fill{transform-box:fill-box;transform-origin:center bottom;animation:fill 24s linear infinite}
+@keyframes fill{0%,38%{transform:scaleY(0)}54%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+.sack-drop{opacity:0;animation:drop 24s linear infinite}
+.sack-drop.d2{animation-delay:-.7s}
+@keyframes drop{0%,40%{opacity:0;transform:translate(0,-10px)}41%{opacity:1}53%{opacity:1;transform:translate(0,60px)}54%,100%{opacity:0}}
+.sack-move{animation:sackMove 24s ease-in-out infinite}
+.sack-move.s2{animation-delay:.6s}.sack-move.s3{animation-delay:1.2s}
+@keyframes sackMove{0%,55%{transform:translate(0,0);opacity:1}62%{transform:translate(120px,-6px)}70%{transform:translate(215px,-40px);opacity:1}71%,100%{opacity:0}}
+.sack-inside{opacity:0;animation:inside 24s linear infinite}
+.sack-inside.i2{animation-delay:.6s}.sack-inside.i3{animation-delay:1.2s}
+@keyframes inside{0%,70%{opacity:0}71%,100%{opacity:1}}
+.truck{animation:truck 24s ease-in-out infinite}
+@keyframes truck{0%,72%{transform:translate(0,0)}73%,74%{transform:translate(0,-2px)}75%{transform:translate(0,0)}100%{transform:translate(1100px,0)}}
+.wheel{transform-origin:var(--ox) var(--oy);animation:wheel 24s linear infinite}
+@keyframes wheel{0%,75%{transform:rotate(0)}100%{transform:rotate(2160deg)}}
+.exhaust{opacity:0;animation:exhaust 24s linear infinite}
+@keyframes exhaust{0%,75%{opacity:0;transform:translate(0,0) scale(.6)}77%{opacity:.6}90%{opacity:0;transform:translate(-60px,-30px) scale(1.6)}100%{opacity:0}}
+.sun-ray{animation:ray 6s ease-in-out infinite alternate}
+@keyframes ray{to{opacity:.35}}
+.lamp{animation:lamp 24s linear infinite}
+@keyframes lamp{0%,8%{fill:#5a4a2a}9%,22%{fill:#ffcf6a}23%,100%{fill:#5a4a2a}}
+
+@media(max-width:820px){.fa-stage{overflow-x:auto;-webkit-overflow-scrolling:touch}.fa-stage svg{min-width:860px}.fabrika-anim{padding:50px 0 40px}}
